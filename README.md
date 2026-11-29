@@ -30,7 +30,7 @@ Layout breakpoints: 1200, 810 and 390 px.
 
 The second link is a copy of the same page where all six animations are replaced by videos rendered in Blender (Eevee) and embedded as MP4.
 
-- **Same motion:** every frame recomputes the original code's transforms (the same timing functions and CSS transform order, same perspective), so paths, angles and timing match the Framer version. Checked frame by frame against the original component.
+- **Same motion:** every frame recomputes the original code's transforms (the same timing functions and CSS transform order, same perspective), so paths, angles and timing match the Framer version. Compared side by side with the original component at selected time points.
 - **Different materials:** metallic cards under a clear lacquer coat, a sharp cyan rim, real 3D extruded type in the film and a chrome closing title. That is the quality difference this page is meant to show.
 - **Embedding:** [`code/TrezexVideo.tsx`](code/TrezexVideo.tsx) plays each MP4 when it scrolls into view, once, with click to replay. The video frame is larger than the card box and blends into the black page. Videos only load near the viewport.
 - **Trade-off:** the hero card no longer follows the mouse or scroll, because a video cannot react to input. The six videos add about 16 MB, the film alone 11 MB.
