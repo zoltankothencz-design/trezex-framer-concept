@@ -1,6 +1,8 @@
 # Trezex: a Framer concept landing page
 
-**Live page: https://trezex-concept.framer.website**
+**Live page (Framer code animations): https://trezex-concept.framer.website**
+
+**Blender video version, MP4 embedded: https://trezex-concept.framer.website/blender-teszt**
 
 > Design concept. Trezex is a fictional brand. This is not a real offer, there is no product, and the page has no forms.
 
@@ -9,7 +11,7 @@ A one-page promotional site for an invented card issuer arriving in Hungary. The
 ## Who did what
 
 - **Me:** the idea, design direction, review feedback and approvals.
-- **Claude (AI assistant):** helped draft the brief, built the layout in Framer, wrote the code components and ran the technical checks.
+- **Claude (AI assistant):** helped draft the brief, built the layout in Framer, wrote the code components, rebuilt the animations in Blender and ran the technical checks.
 
 ## What is on the page
 
@@ -23,6 +25,23 @@ A one-page promotional site for an invented card issuer arriving in Hungary. The
 The animation code checks `prefers-reduced-motion`. That path has not been tested in a browser with the setting turned on.
 
 Layout breakpoints: 1200, 810 and 390 px.
+
+## Blender video version
+
+The second link is a copy of the same page where all six animations are replaced by videos rendered in Blender (Eevee) and embedded as MP4.
+
+- **Same motion:** every frame recomputes the original code's transforms (the same timing functions and CSS transform order, same perspective), so paths, angles and timing match the Framer version. Checked frame by frame against the original component.
+- **Different materials:** metallic cards under a clear lacquer coat, a sharp cyan rim, real 3D extruded type in the film and a chrome closing title. That is the quality difference this page is meant to show.
+- **Embedding:** [`code/TrezexVideo.tsx`](code/TrezexVideo.tsx) plays each MP4 when it scrolls into view, once, with click to replay. The video frame is larger than the card box and blends into the black page. Videos only load near the viewport.
+- **Trade-off:** the hero card no longer follows the mouse or scroll, because a video cannot react to input. The six videos add about 16 MB, the film alone 11 MB.
+- **Known issue:** inside the Framer editor preview the third flip card may not appear. On the published page all six play (checked in Chrome).
+
+| Clip | Length | Frame rate |
+|---|---|---|
+| Hero card arrival | 2.65 s | 60 fps |
+| Hungarian edition (spin and split) | 9.3 s | 60 fps |
+| Three flip cards | 6.2 s each | 60 fps |
+| Film | 20.9 s, 1080 x 1920 | 30 fps |
 
 ## Screenshots
 
@@ -63,6 +82,7 @@ Prompts were written in Hungarian and are paraphrased here.
 |---|---|
 | [`code/TrezexCard.tsx`](code/TrezexCard.tsx) | React and Framer Motion card component with arrival, split, spin and flip variants |
 | [`code/TrezexFilm.tsx`](code/TrezexFilm.tsx) | The film, drawn on a 2D canvas, with no image or video assets |
+| [`code/TrezexVideo.tsx`](code/TrezexVideo.tsx) | Plays the Blender-rendered MP4s on the second page, with the same start-on-scroll behaviour |
 
 These are Framer code components: they import from `framer`, so they run inside a Framer project and need a stand-in for that module anywhere else. The page layout and styles live in Framer, which this repository does not export.
 
