@@ -1,6 +1,6 @@
 # Trezex: a Framer concept landing page
 
-**Live page: https://lively-taxonomy-724898.framer.app**
+**Live page: https://trezex-concept.framer.website**
 
 > Design concept. Trezex is a fictional brand. This is not a real offer, there is no product, and the page has no forms.
 
