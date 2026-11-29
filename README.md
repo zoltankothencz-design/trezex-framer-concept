@@ -2,7 +2,7 @@
 
 **Live page (Framer code animations): https://trezex-concept.framer.website**
 
-**Blender video version, MP4 embedded: https://trezex-concept.framer.website/blender-teszt**
+**Blender video version, MP4 embedded: https://trezex-concept.framer.website/blender**
 
 > Design concept. Trezex is a fictional brand. This is not a real offer, there is no product, and the page has no forms.
 
